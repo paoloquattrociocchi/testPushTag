@@ -283,10 +283,8 @@ public interface ProcedimentoService {
 
 	public long aggiornaPersonaGiuridica(SoggettoForm soggettoForm,Long idProc, String codUtente);
 	
-	//P.Q. 04/09/2025 Ticket 20250807017 Inizio
-	public Long getIdProcDaRelProcProc(Short annoPadre, Integer numeroPadre, Integer idUfficioUtente);
-	//P.Q. 04/09/2025 Ticket 20250807017 Fine
-	
+	public Long getIdProcDaRelProcProc(Short annoPadre, Short numeroPadre, Integer idUfficioUtente);
+
 	public Long getIdByAttoEUfficio(Long idAtto, Integer idUfficioUtente);
 
     public List<BeneSoggettoForm> listaSoggettiMisuraPersonaleAssociatiAdAttoEProcedimento(long idProcedimento, long idAtto, int idUffOwn);

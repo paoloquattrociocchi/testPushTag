@@ -2122,9 +2122,8 @@ public class ProcedimentoDaoImpl extends HibernateDaoSupport implements Procedim
 		return procedimento;
 	}
 
-	//P.Q. 04/09/2025 Ticket 20250807017 Inizio
-	public Long getIdProcDaRelProcProc(Short annoPadre, Integer numeroPadre, Integer idUfficioMittente) {
-	//P.Q. 04/09/2025 Ticket 20250807017 Fine
+	public Long getIdProcDaRelProcProc(Short annoPadre, Short numeroPadre, Integer idUfficioMittente) {
+
 		DetachedCriteria criteria = DetachedCriteria.forClass(TRelProcProc.class);
 		criteria.add(Restrictions.eq("numeAnnoProc2", annoPadre));
 		criteria.add(Restrictions.eq("numeProcedimento2", numeroPadre.longValue()));

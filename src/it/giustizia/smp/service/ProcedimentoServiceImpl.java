@@ -1017,10 +1017,8 @@ public class ProcedimentoServiceImpl implements ProcedimentoService {
 		return procedimentoDao.getIdPadreAggravamento(idProcedimento);
 	}
 
-	//P.Q. 04/09/2025 Ticket 20250807017 Inizio
-	public Long getIdProcDaRelProcProc(Short annoPadre, Integer numeroPadre, Integer idUfficioUtente) {
-	//P.Q. 04/09/2025 Ticket 20250807017 Fine
-		
+	public Long getIdProcDaRelProcProc(Short annoPadre, Short numeroPadre, Integer idUfficioUtente) {
+
 		return procedimentoDao.getIdProcDaRelProcProc(annoPadre, numeroPadre, idUfficioUtente);
 	}
 

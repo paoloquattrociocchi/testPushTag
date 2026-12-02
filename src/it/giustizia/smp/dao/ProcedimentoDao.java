@@ -294,9 +294,8 @@ public interface ProcedimentoDao {
     
     public List<TRelMagProc> verificaOrdineMagistratoProcedimento(long idProcedimento, int idUfficioUtente, byte numOrdine, long idMagistrato);
     
-  //P.Q. 04/09/2025 Ticket 20250807017 Inizio
-    public Long getIdProcDaRelProcProc(Short annoPadre, Integer numeroPadre, Integer idUfficioUtente);
-  //P.Q. 04/09/2025 Ticket 20250807017 Fine
+    public Long getIdProcDaRelProcProc(Short annoPadre, Short numeroPadre, Integer idUfficioUtente);
+
     public Long getIdByAttoEUfficio(Long idAtto, Integer idUfficioUtente);
     
     public List<TDefPatr> getTDefPatrById(long idProc, long idAtto, Integer idUfficioUtente, long idBene, long tipoInt, long sogTit, String tipoRicerca);

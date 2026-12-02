@@ -6188,7 +6188,7 @@ public class AttoController extends BreadcrumbsController {
 						for (TDefPatr recordTdefPatr : misPatrDaInviareANBSC) {
 							if(!recordTdefPatr.getDataDefinitivita().equals(tempData)) {
 								// e' cambiata la data, faccio l'invio verso ANBSC
-								anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+								ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 																												   idAtto,
 																												   idUfficioUtente,
 																												   codUtente,
@@ -6204,7 +6204,7 @@ public class AttoController extends BreadcrumbsController {
 						}
 
 						// Invio l'ultimo gruppo di record
-						EsitoFromResponse esitoFromResponse = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+						ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 								   idAtto,
 								   idUfficioUtente,
 								   codUtente,
@@ -6214,18 +6214,30 @@ public class AttoController extends BreadcrumbsController {
 
 						// Se le data di definitività erano tutte uguali l'invio e' sincrono e quindi aspetto l'esito del WS di ANBSC
 						if(dateUguali) {
+							EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+							if(responseAnbsc != null) {
+								if(responseAnbsc.getEsito() != null) {
+									esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+								}
+							}
+
 							switch (esitoFromResponse.getEsito()) {
-							case 'C':
-								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+							case 'T':
+								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+								break;
+
+							case 'F':
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 								break;
 
 							default:
-								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 								break;
 
 							}
 						} else {
-							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.coda", null);
+							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.asincrono", null);
 						}
 					}
 					//Mev 2020/22 Fine
@@ -6249,7 +6261,7 @@ public class AttoController extends BreadcrumbsController {
 						for (TDefPatr recordTdefPatr : misPatrDaInviareANBSC) {
 							if(!recordTdefPatr.getDataDefinitivita().equals(tempData)) {
 								// e' cambiata la data, faccio l'invio verso ANBSC
-								anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+								ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 																												   idAtto,
 																												   idUfficioUtente,
 																												   codUtente,
@@ -6265,7 +6277,7 @@ public class AttoController extends BreadcrumbsController {
 						}
 
 						// Invio l'ultimo gruppo di record
-						EsitoFromResponse esitoFromResponse = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+						ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 								   idAtto,
 								   idUfficioUtente,
 								   codUtente,
@@ -6275,18 +6287,30 @@ public class AttoController extends BreadcrumbsController {
 
 						// Se le data di definitività erano tutte uguali l'invio e' sincrono e quindi aspetto l'esito del WS di ANBSC
 						if(dateUguali) {
+							EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+							if(responseAnbsc != null) {
+								if(responseAnbsc.getEsito() != null) {
+									esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+								}
+							}
+
 							switch (esitoFromResponse.getEsito()) {
-							case 'C':
-								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+							case 'T':
+								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+								break;
+
+							case 'F':
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 								break;
 
 							default:
-								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 								break;
 
 							}
 						} else {
-							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.coda", null);
+							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.asincrono", null);
 						}
 					}
 					//Mev 2020/22 Fine
@@ -6369,7 +6393,7 @@ public class AttoController extends BreadcrumbsController {
 						for (TDefPatr recordTdefPatr : misPatrDaInviareANBSC) {
 							if(!recordTdefPatr.getDataDefinitivita().equals(tempData)) {
 								// e' cambiata la data, faccio l'invio verso ANBSC
-								anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+								ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 																												   idAtto,
 																												   idUfficioUtente,
 																												   codUtente,
@@ -6385,7 +6409,7 @@ public class AttoController extends BreadcrumbsController {
 						}
 
 						// Invio l'ultimo gruppo di record
-						EsitoFromResponse esitoFromResponse = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+						ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 								   idAtto,
 								   idUfficioUtente,
 								   codUtente,
@@ -6395,18 +6419,30 @@ public class AttoController extends BreadcrumbsController {
 
 						// Se le data di definitività erano tutte uguali l'invio e' sincrono e quindi aspetto l'esito del WS di ANBSC
 						if(dateUguali) {
+							EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+							if(responseAnbsc != null) {
+								if(responseAnbsc.getEsito() != null) {
+									esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+								}
+							}
+
 							switch (esitoFromResponse.getEsito()) {
-							case 'C':
-								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+							case 'T':
+								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+								break;
+
+							case 'F':
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 								break;
 
 							default:
-								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 								break;
 
 							}
 						} else {
-							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.coda", null);
+							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.asincrono", null);
 						}
 					}
 					//Mev 2020/22 Fine
@@ -6429,7 +6465,7 @@ public class AttoController extends BreadcrumbsController {
 						for (TDefPatr recordTdefPatr : misPatrDaInviareANBSC) {
 							if(!recordTdefPatr.getDataDefinitivita().equals(tempData)) {
 								// e' cambiata la data, faccio l'invio verso ANBSC
-								anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+								ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 																												   idAtto,
 																												   idUfficioUtente,
 																												   codUtente,
@@ -6445,7 +6481,7 @@ public class AttoController extends BreadcrumbsController {
 						}
 
 						// Invio l'ultimo gruppo di record
-						EsitoFromResponse esitoFromResponse = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
+						ConfiscaDefinitivaResponse responseAnbsc = anbscMsgService.invioConfiscaDefinitiva(idProcedimento,
 								   idAtto,
 								   idUfficioUtente,
 								   codUtente,
@@ -6455,18 +6491,30 @@ public class AttoController extends BreadcrumbsController {
 
 						// Se le data di definitività erano tutte uguali l'invio e' sincrono e quindi aspetto l'esito del WS di ANBSC
 						if(dateUguali) {
+							EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+							if(responseAnbsc != null) {
+								if(responseAnbsc.getEsito() != null) {
+									esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+								}
+							}
+
 							switch (esitoFromResponse.getEsito()) {
-							case 'C':
-								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+							case 'T':
+								super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+								break;
+
+							case 'F':
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 								break;
 
 							default:
-								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+								super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 								break;
 
 							}
 						} else {
-							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.coda", null);
+							super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.asincrono", null);
 						}
 					}
 					//Mev 2020/22 Fine
@@ -8572,15 +8620,27 @@ public class AttoController extends BreadcrumbsController {
 			Mev 2020/22 */
 
 			// Mev 2020/22 Inizio
-			EsitoFromResponse esitoFromResponse = anbscMsgService.invioDecretoConvalidaSequestro(idProcedimento, idAtto, idUffOwn, codiceUtente,attoTmp.getCategoriaAtto().getId());
+			SequestroResponse responseAnbsc = anbscMsgService.invioDecretoConvalidaSequestro(idProcedimento, idAtto, idUffOwn, codiceUtente,attoTmp.getCategoriaAtto().getId());
+
+			EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+			if(responseAnbsc != null) {
+				if(responseAnbsc.getEsito() != null) {
+					esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+				}
+			}
 
 			switch (esitoFromResponse.getEsito()) {
-			case 'C':
-				super.setMessage(Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null, false);
+			case 'T':
+				super.setMessage(Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null, false);
+				break;
+
+			case 'F':
+				super.setMessage(Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio(), false);
 				break;
 
 			default:
-				super.setMessage(Constants.MESSAGE, esitoFromResponse.getMessaggio(), null, false);
+				super.setMessage(Constants.MESSAGE, "anbsc.invio.no.risposta", null, false);
 				break;
 
 			}
@@ -8739,16 +8799,27 @@ public class AttoController extends BreadcrumbsController {
 		if ((Integer) request.getSession().getAttribute("idTipoUfficio") == Constants.TIPO_UFFICIO_CORTE_D_APPELLO)
 			grado = 2;
 
-		EsitoFromResponse esitoFromResponse = confermaInviaUtilService.inviaRevocaSequestroAnbsc(procedimento, attoForm, idProcedimento, idAtto, idUffOwn, codiceUtente, grado);
-		if (esitoFromResponse == null) esitoFromResponse = anbscMsgService.getEsitoInCoda();
+		RevocaSequestroResponse responseAnbsc = confermaInviaUtilService.inviaRevocaSequestroAnbsc(procedimento, attoForm, idProcedimento, idAtto, idUffOwn, codiceUtente, grado);
+
+		EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+		if(responseAnbsc != null) {
+			if(responseAnbsc.getEsito() != null) {
+				esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+			}
+		}
 
 		switch (esitoFromResponse.getEsito()) {
-		case 'C':
-			super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+		case 'T':
+			super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+			break;
+
+		case 'F':
+			super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 			break;
 
 		default:
-			super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+			super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 			break;
 
 		}
@@ -9306,15 +9377,27 @@ public class AttoController extends BreadcrumbsController {
 					super.setMessage(Constants.MESSAGE, "anbsc.invio.error", null, false);
 				*/
 				// Mev 2020/22 Inizio
-				EsitoFromResponse esitoFromResponse = anbscMsgService.invioSequestro(idProcedimento, idAtto, idUfficioUtente, codUtente);
+				SequestroResponse responseAnbsc = anbscMsgService.invioSequestro(idProcedimento, idAtto, idUfficioUtente, codUtente);
+
+				EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+				if(responseAnbsc != null) {
+					if(responseAnbsc.getEsito() != null) {
+						esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+					}
+				}
 
 				switch (esitoFromResponse.getEsito()) {
-				case 'C':
-					super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+				case 'T':
+					super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+					break;
+
+				case 'F':
+					super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 					break;
 
 				default:
-					super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+					super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 					break;
 
 				}
@@ -12326,15 +12409,26 @@ public class AttoController extends BreadcrumbsController {
 					if(anbscMsgService.invioConfiscaIGrado(proced.getIdProcedimento().longValue(), idAtto, idUffOwn, codUtente) == false)
 						super.setMessage(Constants.MESSAGE, "anbsc.invio.error", null, false);
 					*/
-					EsitoFromResponse esitoFromResponse = anbscMsgService.invioConfiscaIGrado(proced.getIdProcedimento().longValue(), idAtto, idUffOwn, codUtente);
+					ConfiscaPrimoGradoResponse responseAnbsc = anbscMsgService.invioConfiscaIGrado(proced.getIdProcedimento().longValue(), idAtto, idUffOwn, codUtente);
+					EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+					if(responseAnbsc != null) {
+						if(responseAnbsc.getEsito() != null) {
+							esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+						}
+					}
 
 					switch (esitoFromResponse.getEsito()) {
-					case 'C':
-						super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+					case 'T':
+						super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+						break;
+
+					case 'F':
+						super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 						break;
 
 					default:
-						super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+						super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 						break;
 
 					}
@@ -12356,15 +12450,26 @@ public class AttoController extends BreadcrumbsController {
 					if(anbscMsgService.invioConfiscaIIGrado(proced.getIdProcedimento().longValue(), idAtto, idUffOwn, codUtente) == false)
 						super.setMessage(Constants.MESSAGE, "anbsc.invio.error", null, false);
 					*/
-					EsitoFromResponse esitoFromResponse = anbscMsgService.invioConfiscaIIGrado(proced.getIdProcedimento().longValue(), idAtto, idUffOwn, codUtente);
+					ConfiscaSecondoGradoResponse responseAnbsc = anbscMsgService.invioConfiscaIIGrado(proced.getIdProcedimento().longValue(), idAtto, idUffOwn, codUtente);
+					EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+
+					if(responseAnbsc != null) {
+						if(responseAnbsc.getEsito() != null) {
+							esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+						}
+					}
 
 					switch (esitoFromResponse.getEsito()) {
-					case 'C':
-						super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+					case 'T':
+						super.addMessageIntoList(customMessageListSuccess, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
+						break;
+
+					case 'F':
+						super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
 						break;
 
 					default:
-						super.addMessageIntoList(customMessageListError, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+						super.addMessageIntoList(customMessageListError, Constants.MESSAGE, "anbsc.invio.no.risposta", null);
 						break;
 
 					}

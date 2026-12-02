@@ -369,9 +369,7 @@ public class FlussiValidation extends BaseValidation implements Validator {
 			return false;
 		}
 		Short annoPadre = Short.valueOf(form.getRelProcProcDto().getNUME_ANNO_PROC2());
-		//P.Q. 04/09/2025 Ticket 20250807017 Inizio
-		Integer numeroPadre = Integer.valueOf(form.getRelProcProcDto().getNUME_PROCEDIMENTO2());
-		//P.Q. 04/09/2025 Ticket 20250807017 Fine
+		Short numeroPadre = Short.valueOf(form.getRelProcProcDto().getNUME_PROCEDIMENTO2());
 		Integer idUfficioMittente = Integer.valueOf(form.getProcedimentoDto().getCODI_FK_ID_UFF_OWNER());
 		Long idPadreVero = procedimentoService.getIdProcDaRelProcProc(annoPadre, numeroPadre,
 				idUfficioMittente);

@@ -334,15 +334,27 @@ public class RiunioneController extends BreadcrumbsController {
 		String codUtente = recuperaIdCodiceUtente();
 		
 		if(anbscService.verificaInvioStralcioRiunione(idProcedimentoRiunito) == true)  {
-			it.giustizia.smp.service.msg.AnbscMsgService.EsitoFromResponse esitoFromResponse = anbscMsgService.invioRiunione(idProcedimentoRiunito, idProcedimentoRiunente, idUfficio, codUtente);
-
+			RiunioneResponse responseAnbsc = anbscMsgService.invioRiunione(idProcedimentoRiunito, idProcedimentoRiunente, idUfficio, codUtente);
+			
+			it.giustizia.smp.service.msg.AnbscMsgService.EsitoFromResponse esitoFromResponse = anbscMsgService.new EsitoFromResponse('0', "");
+			
+			if(responseAnbsc != null) {
+				if(responseAnbsc.getEsito() != null) {
+					esitoFromResponse = anbscMsgService.getEsitoFromResponse(responseAnbsc.getEsito());
+				}
+			}
+			
 			switch (esitoFromResponse.getEsito()) {
-			case 'C':
-				super.addMessageIntoList(listaMessaggiSuccesso, Constants.SUCCESS_MESSAGE, esitoFromResponse.getMessaggio(), null);
+			case 'T':
+				super.addMessageIntoList(listaMessaggiSuccesso, Constants.SUCCESS_MESSAGE, "anbsc.invio.ok", null);
 				break;
-
-			default:
-				super.addMessageIntoList(listaMessaggiErrore, Constants.MESSAGE, esitoFromResponse.getMessaggio(), null);
+				
+			case 'F':					
+				super.addMessageIntoList(listaMessaggiErrore, Constants.MESSAGE, "anbsc.invio.ko", esitoFromResponse.getMessaggio());
+				break;
+				
+			default:				
+				super.addMessageIntoList(listaMessaggiErrore, Constants.MESSAGE, "anbsc.invio.no.risposta", null);	
 				break;
 
 			}			
