@@ -1,9 +1,9 @@
 Correzione da TT:
 /* Riportare Num TT, Num JIRA e breve descrizione */
-- Ticket#202507010116 - Sezione Notifiche e comunicazioni
+- Ticket#20250320014 - DIFENSORI: Risolto il problema dell'inserimento dei difensori in CDA
 
 /* Correzione di Sviluppo o derivanti da altre segnalazioni */
-- versione sw base 6.0.11
+- versione sw base 6.0.10
 
 /* MEV */
 - 

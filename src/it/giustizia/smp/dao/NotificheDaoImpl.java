@@ -670,9 +670,9 @@ public class NotificheDaoImpl extends HibernateDaoSupport implements NotificheDa
 	public List<VNotifiche> getListaNotifichePerFiltro(int idUfficioMitt, int idTipoUff, NotificheEComunicazioniForm notificheEComunicazioniForm) {
 		DetachedCriteria criteria = DetachedCriteria.forClass(VNotifiche.class);
 		
-		//P.Q. 10/07/2025 202507010116 
-		criteria.add(Restrictions.eq("codiFkIdUffOwner", idUfficioMitt));
-		//P.Q. 10/07/2025 202507010116 
+		
+		criteria.add(Restrictions.le("codiFkIdUffOwner", idUfficioMitt));
+		
 		
 		if (notificheEComunicazioniForm.getFiltroDataAl()!=null) {
 			criteria.add(Restrictions.le("dataInvio", notificheEComunicazioniForm.getFiltroDataAl()));
